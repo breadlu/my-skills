@@ -1,0 +1,31 @@
+{
+  "name": "cn-official-writing",
+  "display_name": "公职人员写作技能",
+  "display_name_en": "Chinese Official Document Writing",
+  "description_zh": "党政机关公文与机关文稿写作：15种法定公文、调研报告、总结汇报、述职、会议发言、领导讲话稿的写法、模板、GB/T 9704—2012 格式规范与文风文采锤炼。",
+  "description_en": "Writing assistant for Chinese Party and government organs: 15 statutory document types, research reports, work summaries, meeting speeches and leader speeches — methods, templates, GB/T 9704-2012 formatting, and style refinement.",
+  "category": "document",
+  "version": "1.6.0",
+  "author": "招财喵com",
+  "emoji": "📝",
+  "color": "#9E2A22",
+  "tags": [
+    "公文",
+    "机关文稿",
+    "讲话稿",
+    "调研报告",
+    "工作总结",
+    "述职报告",
+    "会议发言",
+    "党政机关",
+    "GB/T 9704",
+    "公文格式",
+    "文采润色",
+    "Word生成",
+    "official writing",
+    "government document"
+  ],
+  "language": [
+    "zh-CN"
+  ]
+}
