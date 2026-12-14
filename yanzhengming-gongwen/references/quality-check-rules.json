@@ -1,0 +1,424 @@
+{
+  "quality_check_system": {
+    "description": "基于《AI公文写作高手速成》'三查三改'方法的质量检测系统",
+    "methodology": "三查三改",
+    "methodology_explanation": {
+      "three_checks": "查格式、查内容、查逻辑",
+      "three_corrections": "改结构、改语言、改数据"
+    }
+  },
+  "check_rules": {
+    "check_format": {
+      "name": "查格式",
+      "purpose": "检查文档格式是否符合规范标准",
+      "priority": "high",
+      "check_items": [
+        {
+          "item": "页面设置",
+          "standard": "A4纸张，页边距：上2.54cm/下2.54cm/左3.17cm/右3.17cm",
+          "check_method": "检测页面大小和页边距设置",
+          "error_level": "high"
+        },
+        {
+          "item": "字体字号",
+          "standard": "一级标题黑体三号，二级标题宋体四号，三级标题黑体小四，正文宋体小四",
+          "check_method": "检查各层级文本的字体和字号",
+          "error_level": "high"
+        },
+        {
+          "item": "行距段距",
+          "standard": "正文行距固定值28磅，段落间距段前0磅段后0磅",
+          "check_method": "检测段落格式设置",
+          "error_level": "medium"
+        },
+        {
+          "item": "首行缩进",
+          "standard": "正文首行缩进2字符",
+          "check_method": "检查段落缩进设置",
+          "error_level": "medium"
+        },
+        {
+          "item": "编号格式",
+          "standard": "一级：一、二、三、；二级：（一）（二）（三）；三级：1. 2. 3.；四级：（1）（2）（3）",
+          "check_method": "检查编号层级和格式",
+          "error_level": "medium"
+        },
+        {
+          "item": "标题层级",
+          "standard": "标题从一级到三级依次递进，不跳级",
+          "check_method": "分析标题层级关系",
+          "error_level": "high"
+        },
+        {
+          "item": "页眉页脚",
+          "standard": "页码居中，字体仿宋_GB2312四号",
+          "check_method": "检查页眉页脚设置",
+          "error_level": "low"
+        },
+        {
+          "item": "图表编号",
+          "standard": "图表按章节编号，如图1-1、表2-3",
+          "check_method": "检查图表编号格式",
+          "error_level": "medium"
+        }
+      ],
+      "auto_detection": true,
+      "tools_used": [
+        "references/format-standards.json"
+      ]
+    },
+    "check_content": {
+      "name": "查内容",
+      "purpose": "检查文档内容的完整性和准确性",
+      "priority": "high",
+      "check_items": [
+        {
+          "item": "数据来源标注",
+          "standard": "所有数据必须标注来源",
+          "check_method": "检测数据陈述，检查是否有来源标注",
+          "error_level": "high",
+          "suggestion": "在数据后添加（来源：XXX系统/报告）"
+        },
+        {
+          "item": "逻辑连贯性",
+          "standard": "段落间逻辑连贯，过渡自然",
+          "check_method": "分析段落间的关系和过渡",
+          "error_level": "high",
+          "suggestion": "添加过渡句，确保逻辑连贯"
+        },
+        {
+          "item": "结论与数据匹配",
+          "standard": "结论必须有数据支撑",
+          "check_method": "检查结论是否有数据引用",
+          "error_level": "high",
+          "suggestion": "补充数据支撑结论"
+        },
+        {
+          "item": "术语一致性",
+          "standard": "同一概念使用统一术语",
+          "check_method": "检测关键词的一致性",
+          "error_level": "medium",
+          "suggestion": "统一术语表达"
+        },
+        {
+          "item": "关键信息完整",
+          "standard": "时间、地点、人物等关键信息完整",
+          "check_method": "检测关键信息要素",
+          "error_level": "high",
+          "suggestion": "补充缺失的关键信息"
+        },
+        {
+          "item": "责任到人",
+          "standard": "工作事项明确责任人",
+          "check_method": "检查工作事项是否有责任人",
+          "error_level": "medium",
+          "suggestion": "明确责任人"
+        },
+        {
+          "item": "时间节点明确",
+          "standard": "工作计划明确时间节点",
+          "check_method": "检查时间节点的明确性",
+          "error_level": "medium",
+          "suggestion": "明确时间节点"
+        }
+      ],
+      "auto_detection": false,
+      "requires_manual_review": true
+    },
+    "check_logic": {
+      "name": "查逻辑",
+      "purpose": "检查文档逻辑结构的合理性",
+      "priority": "high",
+      "check_items": [
+        {
+          "item": "章节顺序",
+          "standard": "按照时间顺序或逻辑顺序排列",
+          "check_method": "分析章节顺序的合理性",
+          "error_level": "high",
+          "suggestion": "调整章节顺序，确保逻辑清晰"
+        },
+        {
+          "item": "段落长度",
+          "standard": "段落长度适中，不宜过长或过短",
+          "check_method": "统计段落字数，识别异常段落",
+          "error_level": "medium",
+          "suggestion": "拆分过长段落或合并过短段落"
+        },
+        {
+          "item": "论点与论据",
+          "standard": "论点必须有论据支撑",
+          "check_method": "检查论点是否有论据",
+          "error_level": "high",
+          "suggestion": "补充论据或调整论点"
+        },
+        {
+          "item": "因果关系",
+          "standard": "因果关系清晰，不矛盾",
+          "check_method": "分析因果关系的合理性",
+          "error_level": "high",
+          "suggestion": "检查因果关系，避免矛盾"
+        },
+        {
+          "item": "目标一致性",
+          "standard": "文档内容与目标一致",
+          "check_method": "分析内容与目标的关系",
+          "error_level": "high",
+          "suggestion": "调整内容以匹配目标"
+        },
+        {
+          "item": "前后呼应",
+          "standard": "前后内容呼应，不矛盾",
+          "check_method": "检查前后内容的一致性",
+          "error_level": "medium",
+          "suggestion": "调整前后矛盾的内容"
+        }
+      ],
+      "auto_detection": false,
+      "requires_manual_review": true
+    }
+  },
+  "correction_suggestions": {
+    "correction_structure": {
+      "name": "改结构",
+      "purpose": "调整文档结构，使逻辑更清晰",
+      "correction_methods": [
+        {
+          "method": "调整章节顺序",
+          "description": "按照时间顺序或逻辑顺序重新排列章节",
+          "example": "将第3章调整到第2章，按照'目标→数据→工作'的逻辑顺序"
+        },
+        {
+          "method": "合并或拆分段落",
+          "description": "根据内容相关性合并段落，或拆分过长段落",
+          "example": "将第4页第2段拆分为两段，分别阐述不同观点"
+        },
+        {
+          "method": "优化标题层级",
+          "description": "调整标题层级，使其更清晰",
+          "example": "将'工作内容'提升为一级标题，'市场推广'调整为二级标题"
+        },
+        {
+          "method": "调整段落长度",
+          "description": "确保段落长度适中，易于阅读",
+          "example": "将超过300字的段落拆分，将不足50字的段落合并"
+        }
+      ]
+    },
+    "correction_language": {
+      "name": "改语言",
+      "purpose": "优化语言表达，提升质量",
+      "correction_methods": [
+        {
+          "method": "删除冗余词汇",
+          "description": "删除不影响表达的冗余词汇",
+          "example": "将'我们在这个季度里面取得了一些进展'简化为'Q3取得显著进展'"
+        },
+        {
+          "method": "统一术语表达",
+          "description": "同一概念使用统一术语",
+          "example": "将'客户''用户''使用者'统一为'客户'"
+        },
+        {
+          "method": "使用更专业的词汇",
+          "description": "用专业词汇替换口语化表达",
+          "example": "将'还不错'替换为'显著提升'"
+        },
+        {
+          "method": "调整句子长度",
+          "description": "使句子长度适中，易于阅读",
+          "example": "将过长的复合句拆分为多个简单句"
+        },
+        {
+          "method": "使用正式语气",
+          "description": "调整语气，符合公文规范",
+          "example": "将'我觉得'改为'建议'"
+        }
+      ]
+    },
+    "correction_data": {
+      "name": "改数据",
+      "purpose": "确保数据准确、完整",
+      "correction_methods": [
+        {
+          "method": "标注数据来源",
+          "description": "为所有数据添加来源标注",
+          "example": "在'完成率85%'后添加'（来源：销售系统CRM）'"
+        },
+        {
+          "method": "核对数据准确性",
+          "description": "核对数据的准确性",
+          "example": "检查'增长20%'与原始数据是否一致"
+        },
+        {
+          "method": "补充缺失数据",
+          "description": "补充关键缺失数据",
+          "example": "在'取得显著进展'后补充具体数据"
+        },
+        {
+          "method": "统一数据格式",
+          "description": "统一数据的表达格式",
+          "example": "将'85%'、'85 percent'统一为'85%'"
+        },
+        {
+          "method": "补充案例支撑",
+          "description": "为数据或观点补充案例",
+          "example": "在'客户投诉增加'后补充具体案例"
+        }
+      ]
+    }
+  },
+  "check_workflows": {
+    "full_check": {
+      "name": "全面质量检查",
+      "description": "执行三查三改，全面检查文档质量",
+      "steps": [
+        "步骤1：查格式（自动检测）",
+        "步骤2：查内容（人工+AI辅助）",
+        "步骤3：查逻辑（人工+AI辅助）",
+        "步骤4：改结构",
+        "步骤5：改语言",
+        "步骤6：改数据",
+        "步骤7：生成修改对照表"
+      ],
+      "estimated_time": "15-30分钟",
+      "accuracy": "95%+"
+    },
+    "quick_check": {
+      "name": "快速格式检查",
+      "description": "只检查格式，快速定位格式问题",
+      "steps": [
+        "步骤1：查格式（自动检测）",
+        "步骤2：生成格式问题清单"
+      ],
+      "estimated_time": "3-5分钟",
+      "accuracy": "99%+"
+    },
+    "content_check": {
+      "name": "内容质量检查",
+      "description": "检查内容和逻辑，适合初稿优化",
+      "steps": [
+        "步骤1：查内容",
+        "步骤2：查逻辑",
+        "步骤3：生成修改建议"
+      ],
+      "estimated_time": "10-20分钟",
+      "accuracy": "85%+"
+    }
+  },
+  "common_error_patterns": {
+    "format_errors": [
+      {
+        "pattern": "页边距不符合标准",
+        "frequency": "high",
+        "auto_detectable": true,
+        "common_values": [
+          "默认设置",
+          "上下左右均为2cm",
+          "自定义但不标准"
+        ]
+      },
+      {
+        "pattern": "标题字体使用错误",
+        "frequency": "high",
+        "auto_detectable": true,
+        "common_values": [
+          "宋体一级标题",
+          "黑体二级标题",
+          "字号不统一"
+        ]
+      },
+      {
+        "pattern": "行距不统一",
+        "frequency": "medium",
+        "auto_detectable": true,
+        "common_values": [
+          "单倍行距",
+          "1.5倍行距",
+          "段前段后有间距"
+        ]
+      },
+      {
+        "pattern": "段落首行缩进不统一",
+        "frequency": "medium",
+        "auto_detectable": true,
+        "common_values": [
+          "首行不缩进",
+          "缩进4字符",
+          "缩进不统一"
+        ]
+      }
+    ],
+    "content_errors": [
+      {
+        "pattern": "数据来源未标注",
+        "frequency": "high",
+        "auto_detectable": false,
+        "example": "完成率85%，销售额增长20%"
+      },
+      {
+        "pattern": "段落过渡不自然",
+        "frequency": "medium",
+        "auto_detectable": false,
+        "example": "段落间缺乏过渡句"
+      },
+      {
+        "pattern": "术语使用不一致",
+        "frequency": "medium",
+        "auto_detectable": false,
+        "example": "客户/用户/使用者混用"
+      }
+    ],
+    "logic_errors": [
+      {
+        "pattern": "章节顺序不合理",
+        "frequency": "high",
+        "auto_detectable": false,
+        "example": "结果在前，原因在后"
+      },
+      {
+        "pattern": "结论与数据不匹配",
+        "frequency": "medium",
+        "auto_detectable": false,
+        "example": "结论说'显著提升'，但数据显示'增长5%'"
+      }
+    ]
+  },
+  "output_format": {
+    "check_report": {
+      "format": "Markdown",
+      "sections": [
+        "## 检查概况",
+        "## 【查格式】",
+        "## 【查内容】",
+        "## 【查逻辑】",
+        "## 【改建议】",
+        "## 修改对照表"
+      ]
+    },
+    "modification_table": {
+      "format": "表格",
+      "columns": [
+        "类型",
+        "位置",
+        "问题",
+        "建议",
+        "修改前",
+        "修改后"
+      ]
+    }
+  },
+  "integration_with_local_references": {
+    "format-standards.json": {
+      "purpose": "格式问题自动检测",
+      "usage": "读取 format_check_rules 与 common_errors，逐项比对页边距、字体、字号、行距、序号层级"
+    },
+    "ai-writing-methodology.json": {
+      "purpose": "内容检查与优化",
+      "usage": "读取优化方法与 common_prompts，对冗余表述、口语化、逻辑松散处给出改写建议"
+    },
+    "template-library.json": {
+      "purpose": "结构完整性校验",
+      "usage": "按文种取模板字段清单，核对正文缺失的必备段落"
+    }
+  }
+}
